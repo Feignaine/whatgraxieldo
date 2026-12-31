@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grax: she got married, I got a house</title>
+<title>Grax: she got married, I got a sunset</title>
 <meta name="description" content="Hi, I'm Grax. The girl I loved was four years older, and her parents matched her with someone more established. A small website about that, with help from The Notebook and The Summer I Turned Pretty.">
-<meta name="theme-color" content="#3a67a0">
-<meta property="og:title" content="She got married. I got a house.">
+<meta name="theme-color" content="#38445c">
+<meta property="og:title" content="She got married. I got a sunset.">
 <meta property="og:description" content="Hi, I'm Grax. It could be worse.">
-<meta property="og:image" content="https://graxiel.cv/images/grax.jpg">
+<meta property="og:image" content="https://graxiel.cv/images/grax-sunset.jpg">
 <meta property="og:url" content="https://graxiel.cv/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,12 +34,13 @@
   :focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
 
   /* Opening */
-  .hero { background: var(--sky); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100svh, 60rem); }
+  .hero { background: #38445c; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .hero-text { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
-  .hero h1 { font-size: clamp(2.6rem, 4.7vw, 5.4rem); letter-spacing: -.025em; }
+  .hero h1 { font-size: clamp(2.6rem, 5.6vw, 6.25rem); letter-spacing: -.025em; }
   .hero h1 span { display: block; }
   .hero p { max-width: 34ch; font-size: 1.25rem; line-height: 1.5; }
-  .hero img { height: 100%; object-fit: cover; object-position: 0 0; }
+  /* The photo is always shown whole: height follows the screen, width follows the photo. */
+  .hero img { height: clamp(38rem, 100svh, 68rem); width: auto; aspect-ratio: 1125 / 2000; }
 
   /* Invitation */
   .invite { padding: clamp(4rem, 9vw, 8rem) var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
@@ -94,8 +95,7 @@
 
   @media (max-width: 52rem) {
     .hero, .invite, .pair { grid-template-columns: minmax(0, 1fr); }
-    .hero { min-height: 0; }
-    .hero img { height: auto; aspect-ratio: 1125 / 1102; }
+        .hero img { width: 100%; height: auto; }
     table { min-width: 0; }
     tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .9rem; border-top: 1px solid rgb(23 32 63 / .35); padding: .9rem 0; }
     thead tr { border: 0; padding-bottom: .5rem; }
@@ -110,10 +110,10 @@
 <main>
   <header class="hero">
     <div class="hero-text">
-      <h1><span>Hi, I’m Grax.</span> <span>She got married.</span> <span>I got a house.</span></h1>
-      <p>Blushie was four years older than me. Her parents matched her with a man who was already established. The house is from a movie. The wedding was real.</p>
+      <h1><span>Hi, I’m Grax.</span> <span>She got married.</span> <span>I got a sunset.</span></h1>
+      <p>Blushie was four years older than me. Her parents matched her with a man who was already established. So here I am, looking at the water like someone’s filming it.</p>
     </div>
-    <img src="images/grax.jpg" width="1125" height="1102" alt="Grax in a black shirt, hands in pockets, in front of a big white house. A purple sticker covers his face and reads: It could be worse.">
+    <img src="images/grax-sunset.jpg" width="1125" height="2000" alt="Grax in a black shirt and trousers, hands in pockets, leaning on a wooden railing by the water and looking away towards the sunset.">
   </header>
 
   <section class="invite">
@@ -191,7 +191,7 @@
   <section class="end">
     <h2>It wasn’t over. Then, one day, it was.</h2>
     <p>In the movies the girl comes back up the driveway. Blushie didn’t, and I used to think that made it a worse story. It’s only a different one. I loved somebody properly while I was young, and I know now that I can.</p>
-    <p>There are two white chairs on that porch behind me. I sit in one. The other isn’t saved for her anymore. It’s just free.</p>
+    <p>There’s room on that railing next to me. It isn’t saved for her anymore. It’s just free.</p>
     <p>I’m Grax. It’s nice to meet you.</p>
     <p class="sign">It could be worse.</p>
   </section>
@@ -213,7 +213,7 @@
     ["Dear Blushie,", "Allie’s parents picked the man with money too. I kept hoping we were in the same movie."],
     ["Dear Blushie,", "I used to think I lost to a better man. Now I think I lost to a man with a head start."],
     ["Hey Blushie,", "I’m going to be established one day. I’m not saying it so you’ll wait. I just want it to be true."],
-    ["Hey Blushie,", "I hope he’s good to you. I hope the house is full. Mine’s from a movie, but I’m working on a real one."]
+    ["Hey Blushie,", "I hope he’s good to you. I hope the house is full. Mine isn’t built yet, but I’m working on it."]
   ];
   const day = document.getElementById("day");
   const section = document.getElementById("letters");
