@@ -1,28 +1,237 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graxiel</title>
-<meta name="description" content="What Graxiel do — segera hadir.">
+<title>Grax: she got married, I got a house</title>
+<meta name="description" content="Hi, I'm Grax. The girl I loved married someone else while we were young. A small website about that, with help from The Notebook and The Summer I Turned Pretty.">
+<meta name="theme-color" content="#3a67a0">
+<meta property="og:title" content="She got married. I got a house.">
+<meta property="og:description" content="Hi, I'm Grax. It could be worse.">
+<meta property="og:image" content="https://graxiel.cv/images/grax.jpg">
+<meta property="og:url" content="https://graxiel.cv/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nothing+You+Could+Do&family=Pinyon+Script&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: dark; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    display: grid; place-items: center;
-    background: radial-gradient(circle at 30% 20%, #2a2550 0%, #14122a 55%, #0c0b1a 100%);
-    color: #e6e1ff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  :root {
+    --sky: #3a67a0;
+    --shutter: #17203f;
+    --board: #f3f5fa;
+    --hydrangea: #c9cdf0;
+    --brick: #96452f;
+    --display: "Young Serif", Georgia, serif;
+    --body: "Figtree", system-ui, sans-serif;
+    --hand: "Nothing You Could Do", "Segoe Print", cursive;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
   }
-  main { text-align: center; padding: 2rem; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.02em;
-       background: linear-gradient(90deg, #c9b8ff, #8f7cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p { color: #a9a3cc; margin-top: .75rem; font-size: 1.1rem; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--board); color: var(--shutter); font: 400 1.125rem/1.6 var(--body); }
+  img { display: block; width: 100%; height: auto; }
+  h1, h2, h3, p, figure, fieldset { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); letter-spacing: -.015em; }
+  :focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
+
+  /* Opening */
+  .hero { background: var(--sky); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100svh, 60rem); }
+  .hero-text { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
+  .hero h1 { font-size: clamp(2.6rem, 4.7vw, 5.4rem); letter-spacing: -.025em; }
+  .hero h1 span { display: block; }
+  .hero p { max-width: 34ch; font-size: 1.25rem; line-height: 1.5; }
+  .hero img { height: 100%; object-fit: cover; object-position: 0 0; }
+
+  /* Invitation */
+  .invite { padding: clamp(4rem, 9vw, 8rem) var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+  .invite-copy p { max-width: 42ch; margin-top: 1.5rem; }
+  .card { background: #fff; padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem); text-align: center; outline: 1px solid #aeb5d6; outline-offset: -12px; box-shadow: 0 18px 40px -22px rgb(23 32 63 / .45); }
+  .names { font: 400 clamp(2.6rem, 6vw, 4.6rem)/1.05 "Pinyon Script", cursive; margin: 1rem 0; }
+  fieldset { border: 0; padding: 0; margin-top: 2rem; }
+  legend { padding: 0; margin: 0 auto .75rem; font-weight: 600; }
+  .rsvp { display: grid; gap: .25rem; width: fit-content; margin: 0 auto; text-align: left; }
+  .rsvp label { display: flex; gap: .7rem; align-items: center; padding: .45rem .25rem; cursor: pointer; }
+  .rsvp input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--shutter); }
+  .reply { font-family: var(--hand); color: var(--brick); min-height: 3.4em; margin-top: 1rem; line-height: 1.7; }
+
+  /* The two films */
+  .films { background: var(--hydrangea); padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+  .films > h2 { max-width: 17ch; }
+  .lead { max-width: 52ch; margin-top: 1.25rem; }
+  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+  .pair img { aspect-ratio: 1; object-fit: cover; }
+  .pair .wide img { aspect-ratio: 735 / 450; object-position: 50% 0; }
+  .pair h3 { font-size: 1.75rem; margin-top: 1.25rem; }
+  .pair p { margin-top: .6rem; max-width: 50ch; }
+  .scroll { overflow-x: auto; margin-top: clamp(3rem, 6vw, 5rem); }
+  table { width: 100%; min-width: 40rem; border-collapse: collapse; text-align: left; }
+  th, td { padding: 1rem 1.5rem 1rem 0; border-top: 1px solid rgb(23 32 63 / .35); vertical-align: top; }
+  thead td { border: 0; }
+  thead th { border: 0; font: 400 1.35rem/1.2 var(--display); }
+  tbody th { font-weight: 600; }
+  .last td, .last th { font: 400 1.35rem/1.25 var(--display); }
+  .mine { color: #7c3421; }
+
+  /* A year of letters */
+  .letters { --mood: 0; background: color-mix(in srgb, var(--sky) calc(var(--mood) * 100%), #1b2440); color: #fff; padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+  .letters-in { max-width: 60rem; margin: 0 auto; }
+  .letters .lead { margin-bottom: 2.5rem; }
+  .paper { background: #fff repeating-linear-gradient(transparent 0 2.45rem, #cdd5ea 2.45rem 2.5rem); color: var(--shutter); padding: 2.5rem clamp(1.25rem, 6vw, 4rem); min-height: 22.5rem; font: 400 clamp(1rem, 2.2vw, 1.25rem)/2.5rem var(--hand); -webkit-text-stroke: .35px; }
+  .paper p + p { margin-top: 2.5rem; }
+  .paper .body { max-width: 46ch; }
+  .dial { margin-top: 2rem; }
+  .dial label { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-weight: 600; }
+  .dial output { font: 400 1.5rem/1.2 var(--display); }
+  .dial input { width: 100%; height: 2.75rem; margin: .25rem 0 0; accent-color: #fff; cursor: pointer; }
+  .letters :focus-visible { outline-color: #fff; }
+
+  /* Closing */
+  .end { padding: clamp(5rem, 12vw, 10rem) var(--gutter); }
+  .end h2 { font-size: clamp(2.4rem, 6.4vw, 5.2rem); max-width: 15ch; }
+  .end p { max-width: 48ch; margin-top: 1.5rem; }
+  .sign { font-family: var(--hand); font-size: 1.75rem; }
+  footer { padding: 1.5rem var(--gutter) 2.5rem; font-size: 1rem; color: #47517a; }
+  footer p { max-width: 75ch; }
+
+  @media (max-width: 52rem) {
+    .hero, .invite, .pair { grid-template-columns: minmax(0, 1fr); }
+    .hero { min-height: 0; }
+    .hero img { height: auto; aspect-ratio: 1125 / 1102; }
+    table { min-width: 0; }
+    tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .9rem; border-top: 1px solid rgb(23 32 63 / .35); padding: .9rem 0; }
+    thead tr { border: 0; padding-bottom: .5rem; }
+    thead td { display: none; }
+    th, td { border: 0; padding: 0; font-size: 1rem; line-height: 1.4; overflow-wrap: break-word; }
+    tbody th { grid-column: 1 / -1; margin-bottom: .35rem; }
+    .last td, .last th { font-size: 1.15rem; }
+  }
 </style>
 </head>
 <body>
-  <main>
-    <h1>graxiel</h1>
-    <p>Segera hadir.</p>
-  </main>
+<main>
+  <header class="hero">
+    <div class="hero-text">
+      <h1><span>Hi, I’m Grax.</span> <span>She got married.</span> <span>I got a house.</span></h1>
+      <p>We were young, and I thought that meant we had time. She married someone else. The house is from a movie. The wedding was real.</p>
+    </div>
+    <img src="images/grax.jpg" width="1125" height="1102" alt="Grax in a black shirt, hands in pockets, in front of a big white house. A purple sticker covers his face and reads: It could be worse.">
+  </header>
+
+  <section class="invite">
+    <div class="invite-copy">
+      <h2>Then the invitation came</h2>
+      <p>Nobody tells you what to do with one of these when you’re young. Your friends are still losing their keys and failing exams, and you’re holding thick paper with her name on it, next to a name that isn’t yours.</p>
+      <p>I read it standing up. Then I sat down and read it again, in case it had changed.</p>
+    </div>
+    <div class="card">
+      <p>You are warmly invited to the wedding of</p>
+      <p class="names">The Girl I Loved<br>&amp; Somebody Else</p>
+      <p>Dinner and dancing to follow</p>
+      <fieldset>
+        <legend>Will you be there?</legend>
+        <div class="rsvp">
+          <label><input type="radio" name="rsvp" value="yes"> Happily accepts</label>
+          <label><input type="radio" name="rsvp" value="no"> Regretfully declines</label>
+          <label><input type="radio" name="rsvp" value="house"> Will be restoring a house</label>
+        </div>
+      </fieldset>
+      <p class="reply" role="status" id="reply">Go on, pick one. I had to.</p>
+    </div>
+  </section>
+
+  <section class="films">
+    <h2>I had two films to learn from</h2>
+    <p class="lead">Well, one film and one show about a beach house. I studied both closely. Spoilers for each, and for my life.</p>
+
+    <div class="pair">
+      <figure>
+        <img src="images/white-house.jpg" width="720" height="720" loading="lazy" alt="A bearded man in a rolled-up shirt standing in front of a white house with columns and dark blue shutters.">
+        <figcaption>
+          <h3>The Notebook</h3>
+          <p>Noah writes Allie a letter every day for a year. None of them reach her. So he restores the house he promised, blue shutters and all, and waits for her to see it.</p>
+        </figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="images/beach-house.jpg" width="735" height="474" loading="lazy" alt="A young man in a dark suit in front of a grey shingled beach house with a hedge of blue hydrangeas.">
+        <figcaption>
+          <h3>The Summer I Turned Pretty</h3>
+          <p>Conrad loves Belly and tells everyone except Belly. By the time he says it out loud, she’s planning a wedding to his brother. There are hydrangeas. They don’t help.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Noah, Conrad and Grax compared">
+      <table>
+        <thead><tr><td></td><th scope="col">Noah</th><th scope="col">Conrad</th><th scope="col" class="mine">Grax</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">How he said it</th><td>365 letters</td><td>Too late, on a beach</td><td>“haha no yeah, I’m happy for you”</td></tr>
+          <tr><th scope="row">What he had to show</th><td>A whole house</td><td>An infinity necklace</td><td>A nice watch</td></tr>
+          <tr><th scope="row">Her other man</th><td>Lon, annoyingly decent</td><td>His own brother</td><td>Also annoyingly decent</td></tr>
+          <tr class="last"><th scope="row">The wedding</th><td>Called off</td><td>Called off</td><td class="mine">Went beautifully</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="letters" id="letters">
+    <div class="letters-in">
+      <h2>So I wrote letters too</h2>
+      <p class="lead">I never sent them, which at least saves her mother the trouble of hiding them. Drag through the year.</p>
+      <article class="paper" aria-live="polite">
+        <p id="greeting">Dear you,</p>
+        <p class="body" id="letter">Today you got married. I wore the good shirt anyway. I didn’t go anywhere in it.</p>
+        <p>Grax</p>
+      </article>
+      <div class="dial">
+        <label for="day"><span>Days since the wedding</span><output id="dayout" for="day">Day 1</output></label>
+        <input type="range" id="day" min="1" max="365" value="1">
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>It wasn’t over. Then, one day, it was.</h2>
+    <p>In the movies the girl comes back up the driveway. Mine didn’t, and for a long time I thought that made it a worse story. It’s only a different one. I loved somebody properly while I was young, and I know now that I can.</p>
+    <p>There are two white chairs on that porch behind me. I sit in one. The other isn’t saved for her anymore. It’s just free.</p>
+    <p>I’m Grax. It’s nice to meet you.</p>
+    <p class="sign">It could be worse.</p>
+  </section>
+</main>
+<footer><p>A personal fan page. The Notebook and The Summer I Turned Pretty belong to their creators, who are not responsible for how I took them.</p></footer>
+
+<script>
+  const replies = {
+    yes: "Braver than me. Sit near the back, clap on time, leave before the slow song.",
+    no: "Same. I wrote “prior commitment”. The commitment was lying on the floor.",
+    house: "Correct. Blue shutters, a porch all the way round, and nobody mentions it’s for her."
+  };
+  document.querySelectorAll('[name="rsvp"]').forEach(r =>
+    r.addEventListener("change", () => { document.getElementById("reply").textContent = replies[r.value]; }));
+
+  // Each letter stays on the page until the next one's day arrives.
+  const letters = [
+    [1, "Dear you,", "Today you got married. I wore the good shirt anyway. I didn’t go anywhere in it."],
+    [9, "Dear you,", "I saw the photos. You looked so happy that I was happy for about four seconds. It’s a start."],
+    [31, "Dear you,", "It rained. In the film that’s when they kiss. I stood in it for a while, then I just had wet shoes."],
+    [74, "Dear you,", "Someone asked how you were, and I said “married” like it was a place you’d moved to."],
+    [120, "Dear you,", "I’ve stopped rehearsing what I’d say if you turned up at the door. Mostly. I did fix the door."],
+    [183, "Dear you,", "Half a year. I heard our song in a supermarket and finished my shopping."],
+    [240, "Hey,", "I went to the sea this week. I kept waiting for it to be about you. It was about the sea."],
+    [300, "Hey,", "I nearly forgot to write this one. I thought you’d like to know that. Then I thought, no, I’d like to know that."],
+    [365, "Hey,", "Last one. Noah stopped at 365 too. I hope he’s good to you. I hope the house is full. Mine’s getting there."]
+  ];
+  const day = document.getElementById("day");
+  const section = document.getElementById("letters");
+  const greeting = document.getElementById("greeting");
+  const letter = document.getElementById("letter");
+  function show() {
+    const n = +day.value;
+    const [, hi, text] = letters.findLast(l => l[0] <= n);
+    document.getElementById("dayout").textContent = "Day " + n;
+    section.style.setProperty("--mood", (n - 1) / 364);
+    if (letter.textContent !== text) { greeting.textContent = hi; letter.textContent = text; }
+  }
+  day.addEventListener("input", show);
+  show();
+</script>
 </body>
 </html>
